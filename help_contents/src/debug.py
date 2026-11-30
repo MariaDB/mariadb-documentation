@@ -1,4 +1,5 @@
 from typing import NoReturn
+import sys
 
 """Contains ANSI escape codes"""
 # Colors
@@ -12,11 +13,11 @@ CL_END = '\33[0m'
 
 # Debug Funcs
 def error(text: str) -> NoReturn:
-    print("\r", CL_RED, "[ERROR] ", text, CL_END, sep="")
+    print("\r", CL_RED, "[ERROR] ", text, CL_END, sep="", file=sys.stderr)
     exit(1)
 
 def warn(text: str):
-    print("\r", CL_YELLOW, "[WARNING] ", text, CL_END, sep="")
+    print("\r", CL_YELLOW, "[WARNING] ", text, CL_END, sep="", file=sys.stderr)
 
 def info(text: str):
     print("\r", CL_CYAN, "[INFO] ", text, CL_END, sep="")
